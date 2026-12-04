@@ -1,0 +1,217 @@
+{
+  "seeds": [
+    {
+      "seed": 42,
+      "test_traces": 20,
+      "test_rows": 81859,
+      "PyTorch MLP": {
+        "mean_macro_f1": 0.8197073190128431,
+        "overall_accuracy": 0.8353021659194468,
+        "full": 1.0,
+        "no_sinr_cqi": 0.8609377543808536,
+        "level_only": 0.7246592885863387,
+        "rssi_only": 0.6932322330841799
+      },
+      "Random Forest": {
+        "mean_macro_f1": 0.80916798173604,
+        "overall_accuracy": 0.8253704540734678,
+        "full": 1.0,
+        "no_sinr_cqi": 0.8588647817397872,
+        "level_only": 0.713825862616277,
+        "rssi_only": 0.6639812825880956
+      },
+      "Ranges on reported metrics": {
+        "mean_macro_f1": 0.666190302537157,
+        "overall_accuracy": 0.7500580266067262,
+        "full": 1.0,
+        "no_sinr_cqi": 0.7422936176297595,
+        "level_only": 0.738867856812516,
+        "rssi_only": 0.1835997357063529
+      },
+      "seconds": 21.2
+    },
+    {
+      "seed": 1,
+      "test_traces": 20,
+      "test_rows": 112745,
+      "PyTorch MLP": {
+        "mean_macro_f1": 0.78786457568194,
+        "overall_accuracy": 0.8393897733824116,
+        "full": 1.0,
+        "no_sinr_cqi": 0.8472244210444037,
+        "level_only": 0.6914283141666157,
+        "rssi_only": 0.6128055675167411
+      },
+      "Random Forest": {
+        "mean_macro_f1": 0.7913222085317039,
+        "overall_accuracy": 0.8400993392168167,
+        "full": 1.0,
+        "no_sinr_cqi": 0.8500624484754745,
+        "level_only": 0.7037377652514764,
+        "rssi_only": 0.6114886203998648
+      },
+      "Ranges on reported metrics": {
+        "mean_macro_f1": 0.6338075697653309,
+        "overall_accuracy": 0.7700385826422458,
+        "full": 1.0,
+        "no_sinr_cqi": 0.6871172141640635,
+        "level_only": 0.675994044676974,
+        "rssi_only": 0.17211902022028605
+      },
+      "seconds": 14.0
+    },
+    {
+      "seed": 2,
+      "test_traces": 20,
+      "test_rows": 77572,
+      "PyTorch MLP": {
+        "mean_macro_f1": 0.7469112786425687,
+        "overall_accuracy": 0.8369256948383438,
+        "full": 1.0,
+        "no_sinr_cqi": 0.8050570727240971,
+        "level_only": 0.626163841352069,
+        "rssi_only": 0.5564242004941089
+      },
+      "Random Forest": {
+        "mean_macro_f1": 0.7450654153080359,
+        "overall_accuracy": 0.8297581601608828,
+        "full": 1.0,
+        "no_sinr_cqi": 0.8104121561058882,
+        "level_only": 0.6048131791594266,
+        "rssi_only": 0.5650363259668291
+      },
+      "Ranges on reported metrics": {
+        "mean_macro_f1": 0.5950980188195262,
+        "overall_accuracy": 0.79004022069819,
+        "full": 1.0,
+        "no_sinr_cqi": 0.5914828440837233,
+        "level_only": 0.5867301368804557,
+        "rssi_only": 0.20217909431392578
+      },
+      "seconds": 16.7
+    },
+    {
+      "seed": 3,
+      "test_traces": 20,
+      "test_rows": 82185,
+      "PyTorch MLP": {
+        "mean_macro_f1": 0.7418027637066491,
+        "overall_accuracy": 0.8204538541096307,
+        "full": 0.9999217578459936,
+        "no_sinr_cqi": 0.813602862849085,
+        "level_only": 0.5747572148093136,
+        "rssi_only": 0.5789292193222045
+      },
+      "Random Forest": {
+        "mean_macro_f1": 0.7471424332711811,
+        "overall_accuracy": 0.813153251809941,
+        "full": 1.0,
+        "no_sinr_cqi": 0.8125902058599971,
+        "level_only": 0.5990962885896987,
+        "rssi_only": 0.5768832386350286
+      },
+      "Ranges on reported metrics": {
+        "mean_macro_f1": 0.5720423925492396,
+        "overall_accuracy": 0.7294640141144978,
+        "full": 1.0,
+        "no_sinr_cqi": 0.5577813519758307,
+        "level_only": 0.5525311815143368,
+        "rssi_only": 0.1778570367067915
+      },
+      "seconds": 19.9
+    },
+    {
+      "seed": 4,
+      "test_traces": 20,
+      "test_rows": 84299,
+      "PyTorch MLP": {
+        "mean_macro_f1": 0.8178894968084751,
+        "overall_accuracy": 0.8375900069988967,
+        "full": 0.9999613462128393,
+        "no_sinr_cqi": 0.8771131605701089,
+        "level_only": 0.7156723633549036,
+        "rssi_only": 0.6788111170960489
+      },
+      "Random Forest": {
+        "mean_macro_f1": 0.8021187586709798,
+        "overall_accuracy": 0.8222873343693282,
+        "full": 1.0,
+        "no_sinr_cqi": 0.8817355133234567,
+        "level_only": 0.688754066312483,
+        "rssi_only": 0.6379854550479799
+      },
+      "Ranges on reported metrics": {
+        "mean_macro_f1": 0.6644793270117832,
+        "overall_accuracy": 0.7533778573885811,
+        "full": 1.0,
+        "no_sinr_cqi": 0.7486600791989041,
+        "level_only": 0.7428741866031178,
+        "rssi_only": 0.16638304224511122
+      },
+      "seconds": 27.6
+    }
+  ],
+  "note": "each seed re-splits the 135 traces 70/15/15 (stratified by mobility), refits the model and scores the new held-out test traces",
+  "summary": {
+    "PyTorch MLP": {
+      "mean": 0.7828350867704952,
+      "std": 0.03343004773787417,
+      "min": 0.7418027637066491,
+      "max": 0.8197073190128431,
+      "accuracy_mean": 0.833932299049746,
+      "accuracy_std": 0.006865395620422814,
+      "per_profile_mean": {
+        "full": 0.9999766208117666,
+        "no_sinr_cqi": 0.8407870543137097,
+        "level_only": 0.6665362044538481,
+        "rssi_only": 0.6240404675026567
+      },
+      "per_profile_std": {
+        "full": 3.1250656675215595e-05,
+        "no_sinr_cqi": 0.02750522950041346,
+        "level_only": 0.05738568251605668,
+        "rssi_only": 0.05388976105984089
+      }
+    },
+    "Random Forest": {
+      "mean": 0.7789633595035881,
+      "std": 0.027433099828780505,
+      "min": 0.7450654153080359,
+      "max": 0.80916798173604,
+      "accuracy_mean": 0.8261337079260873,
+      "accuracy_std": 0.008854884508741903,
+      "per_profile_mean": {
+        "full": 1.0,
+        "no_sinr_cqi": 0.8427330211009207,
+        "level_only": 0.6620454323858722,
+        "rssi_only": 0.6110749845275596
+      },
+      "per_profile_std": {
+        "full": 0.0,
+        "no_sinr_cqi": 0.02752590137013897,
+        "level_only": 0.04974121071082849,
+        "rssi_only": 0.03691085060517161
+      }
+    },
+    "Ranges on reported metrics": {
+      "mean": 0.6263235221366074,
+      "std": 0.037477218895677976,
+      "min": 0.5720423925492396,
+      "max": 0.666190302537157,
+      "accuracy_mean": 0.7585957402900481,
+      "accuracy_std": 0.020339470573809523,
+      "per_profile_mean": {
+        "full": 1.0,
+        "no_sinr_cqi": 0.6654670214104562,
+        "level_only": 0.6593994812974799,
+        "rssi_only": 0.1804275858384935
+      },
+      "per_profile_std": {
+        "full": 0.0,
+        "no_sinr_cqi": 0.07792561003085077,
+        "level_only": 0.07779498156456849,
+        "rssi_only": 0.012296990249308413
+      }
+    }
+  }
+}

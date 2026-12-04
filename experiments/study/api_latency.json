@@ -1,0 +1,74 @@
+{
+  "host": "127.0.0.1 (loopback, same PC as the server)",
+  "runs": {
+    "GET /api/health": {
+      "n": 30,
+      "median_ms": 14.7,
+      "p95_ms": 22.1,
+      "max_ms": 23.3
+    },
+    "GET /api/probe/ping": {
+      "n": 30,
+      "median_ms": 1.5,
+      "p95_ms": 19.3,
+      "max_ms": 24.2
+    },
+    "POST /api/auth/login (bcrypt)": {
+      "n": 30,
+      "median_ms": 208.6,
+      "p95_ms": 217.6,
+      "max_ms": 220.8
+    },
+    "GET /api/coverage/hex": {
+      "n": 30,
+      "median_ms": 259.2,
+      "p95_ms": 355.9,
+      "max_ms": 442.6
+    },
+    "GET /api/analytics/summary": {
+      "n": 30,
+      "median_ms": 15.8,
+      "p95_ms": 35.2,
+      "max_ms": 161.4
+    },
+    "GET /api/complaints": {
+      "n": 30,
+      "median_ms": 14.6,
+      "p95_ms": 34.8,
+      "max_ms": 36.0
+    },
+    "GET /api/suggest (GP fit)": {
+      "n": 15,
+      "median_ms": 34.2,
+      "p95_ms": 51.2,
+      "max_ms": 78.8
+    },
+    "GET /api/ml/models": {
+      "n": 30,
+      "median_ms": 3.6,
+      "p95_ms": 15.9,
+      "max_ms": 23.5
+    },
+    "POST /api/ingest/readings x1": {
+      "n": 10,
+      "median_ms": 7.4,
+      "p95_ms": 20.4,
+      "max_ms": 27.5,
+      "ms_per_reading": 7.39
+    },
+    "POST /api/ingest/readings x20": {
+      "n": 10,
+      "median_ms": 28.0,
+      "p95_ms": 34.7,
+      "max_ms": 39.4,
+      "ms_per_reading": 1.4
+    },
+    "POST /api/ingest/readings x200": {
+      "n": 10,
+      "median_ms": 74.5,
+      "p95_ms": 99.6,
+      "max_ms": 185.9,
+      "ms_per_reading": 0.37
+    }
+  }
+}

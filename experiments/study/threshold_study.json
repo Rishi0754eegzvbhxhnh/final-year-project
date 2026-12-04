@@ -1,0 +1,123 @@
+{
+  "zones_with_readings": 84,
+  "sample_readings": 15601,
+  "actual_engine_complaints_sample": {
+    "detected": 4,
+    "dismissed": 28,
+    "registered": 6
+  },
+  "grid": [
+    {
+      "param": "bad_share",
+      "value": 0.5,
+      "registered": 15,
+      "dismissed": 74,
+      "still_detected": 30
+    },
+    {
+      "param": "bad_share",
+      "value": 0.6,
+      "registered": 9,
+      "dismissed": 60,
+      "still_detected": 31
+    },
+    {
+      "param": "bad_share",
+      "value": 0.7,
+      "registered": 6,
+      "dismissed": 52,
+      "still_detected": 24
+    },
+    {
+      "param": "bad_share",
+      "value": 0.8,
+      "registered": 3,
+      "dismissed": 55,
+      "still_detected": 20
+    },
+    {
+      "param": "bad_share",
+      "value": 0.9,
+      "registered": 2,
+      "dismissed": 38,
+      "still_detected": 17
+    },
+    {
+      "param": "persist_min",
+      "value": 5,
+      "registered": 11,
+      "dismissed": 51,
+      "still_detected": 20
+    },
+    {
+      "param": "persist_min",
+      "value": 15,
+      "registered": 6,
+      "dismissed": 52,
+      "still_detected": 24
+    },
+    {
+      "param": "persist_min",
+      "value": 30,
+      "registered": 6,
+      "dismissed": 52,
+      "still_detected": 24
+    },
+    {
+      "param": "persist_min",
+      "value": 60,
+      "registered": 5,
+      "dismissed": 53,
+      "still_detected": 24
+    },
+    {
+      "param": "min_readings",
+      "value": 4,
+      "registered": 7,
+      "dismissed": 58,
+      "still_detected": 25
+    },
+    {
+      "param": "min_readings",
+      "value": 8,
+      "registered": 6,
+      "dismissed": 52,
+      "still_detected": 24
+    },
+    {
+      "param": "min_readings",
+      "value": 12,
+      "registered": 6,
+      "dismissed": 43,
+      "still_detected": 24
+    },
+    {
+      "param": "min_readings",
+      "value": 20,
+      "registered": 7,
+      "dismissed": 33,
+      "still_detected": 22
+    },
+    {
+      "param": "window_min",
+      "value": 10,
+      "registered": 7,
+      "dismissed": 52,
+      "still_detected": 25
+    },
+    {
+      "param": "window_min",
+      "value": 30,
+      "registered": 6,
+      "dismissed": 52,
+      "still_detected": 24
+    },
+    {
+      "param": "window_min",
+      "value": 60,
+      "registered": 6,
+      "dismissed": 52,
+      "still_detected": 24
+    }
+  ]
+}

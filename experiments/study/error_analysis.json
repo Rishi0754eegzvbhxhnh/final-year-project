@@ -1,0 +1,58 @@
+{
+  "rows": 81859,
+  "overall_accuracy": 0.8345447660000733,
+  "error_rate_by_profile": {
+    "full": 0.0,
+    "no_sinr_cqi": 0.13038843051821636,
+    "level_only": 0.25253135160241524,
+    "rssi_only": 0.30813107502473663
+  },
+  "error_rate_by_mobility": {
+    "bus": 0.22046221760581666,
+    "car": 0.17928099562065467,
+    "pedestrian": 0.25246492760155503,
+    "static": 0.07771326485037963,
+    "train": 0.011333410431363478
+  },
+  "error_rate_by_family": {
+    "2g": {
+      "rate": 0.0,
+      "rows": 96
+    },
+    "3g": {
+      "rate": 0.00031318509238960227,
+      "rows": 9579
+    },
+    "lte_nr": {
+      "rate": 0.18759004765599024,
+      "rows": 72184
+    }
+  },
+  "confusion_all_profiles": [
+    [
+      33962,
+      2799,
+      102
+    ],
+    [
+      5533,
+      22490,
+      1560
+    ],
+    [
+      756,
+      2794,
+      11863
+    ]
+  ],
+  "errors_adjacent_classes": 12686,
+  "errors_strong_vs_dead": 858,
+  "share_adjacent": 0.936650915534554,
+  "dead_predicted_as_strong": 756,
+  "strong_predicted_as_dead": 102,
+  "classes": [
+    "Strong",
+    "Weak",
+    "Dead"
+  ]
+}

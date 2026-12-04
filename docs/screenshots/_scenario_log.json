@@ -1,0 +1,36 @@
+{
+ "complaint_id": 43,
+ "status": "verified",
+ "verification": {
+  "state": "verified",
+  "readings": 3,
+  "strong_share": 1.0,
+  "bad_share": 0.0,
+  "needed": 3,
+  "checked_at": "2026-10-31T12:23:45.704927Z"
+ },
+ "log": [
+  "demo thresholds applied",
+  "saved 20_probe_register.png",
+  "saved 27_probe_settings.png",
+  "phone: measuring in the strong area",
+  "saved 21_probe_live_strong.png",
+  "saved 24_probe_readings.png",
+  "phone: offline in the dead spot",
+  "saved 22_probe_live_dead.png",
+  "saved 25_probe_better_signal.png",
+  "saved 26_probe_sync_queue.png",
+  "phone: back online",
+  "saved 28_probe_sync_done.png",
+  "complaint under test: id=43",
+  "saved 13_operator_desk.png",
+  "saved 14_complaint_registered.png",
+  "saved 15_complaint_resolve_dialog.png",
+  "engineer: resolved",
+  "saved 16_complaint_resolved_waiting.png",
+  "saved 17_complaint_verified.png",
+  "saved 17b_complaint_verified_full.png",
+  "final status: verified verification: {'state': 'verified', 'readings': 3, 'strong_share': 1.0, 'bad_share': 0.0, 'needed': 3, 'checked_at': '2026-10-31T12:23:45.704927Z'}",
+  "saved 23_probe_live_after_fix.png"
+ ]
+}
