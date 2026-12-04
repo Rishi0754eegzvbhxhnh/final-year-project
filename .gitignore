@@ -9,6 +9,8 @@ __pycache__/
 node_modules/
 dist/
 *.tsbuildinfo
+.env
+*.env
 
 # Secrets
 firmware/esp32_node/config.h
