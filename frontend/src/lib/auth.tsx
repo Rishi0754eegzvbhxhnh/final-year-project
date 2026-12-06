@@ -11,6 +11,7 @@ interface AuthState {
   register: (name: string, email: string, password: string) => Promise<User>;
   logout: () => void;
   setUser: (u: User) => void;
+  setToken: (token: string) => Promise<User>;
 }
 
 const AuthContext = createContext<AuthState | null>(null);
@@ -58,6 +59,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         accept((await api.post<TokenResponse>("/api/auth/register", { name, email, password })).data),
       logout,
       setUser: (u) => qc.setQueryData(["me", token], u),
+      setToken: async (newToken: string) => {
+        safeStorage.set(TOKEN_KEY, newToken);
+        const user = (await api.get<User>("/api/auth/me")).data;
+        qc.setQueryData(["me", newToken], user);
+        setToken(newToken);
+        return user;
+      },
     }),
     [token, me.data, me.isPending, accept, logout, qc],
   );

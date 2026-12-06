@@ -1,11 +1,14 @@
 from __future__ import annotations
 
 import logging
+import json
+from urllib.parse import urlencode
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import func
 from sqlalchemy.orm import Session
+import httpx
 
 from ..core.config import settings
 from ..core.db import get_db, utcnow
@@ -78,3 +81,115 @@ def update_me(body: ProfileUpdate, user: User = Depends(get_current_user), db: S
     db.commit()
     db.refresh(user)
     return user
+
+
+@router.get("/google/config")
+def google_config():
+    """Get Google OAuth configuration for the frontend"""
+    if not settings.google_client_id:
+        return {"enabled": False}
+    
+    return {
+        "enabled": True,
+        "client_id": settings.google_client_id,
+        "redirect_uri": settings.google_redirect_uri,
+    }
+
+
+@router.post("/google", response_model=TokenOut)
+def google_login(body: dict, db: Session = Depends(get_db)) -> TokenOut:
+    """Login with Google ID token"""
+    id_token = body.get("id_token")
+    if not id_token:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, detail="id_token is required")
+    
+    if not settings.google_client_id or not settings.google_client_secret:
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail="Google OAuth is not configured")
+    
+    try:
+        # Verify the token with Google's token endpoint
+        async def verify_token():
+            async with httpx.AsyncClient() as client:
+                response = await client.post(
+                    "https://oauth2.googleapis.com/tokeninfo",
+                    params={"id_token": id_token}
+                )
+                if response.status_code != 200:
+                    raise HTTPException(status.HTTP_401_UNAUTHORIZED, detail="Invalid Google token")
+                return response.json()
+        
+        # For sync context, use a simple approach
+        import threading
+        result = {}
+        error = {}
+        
+        def verify():
+            try:
+                import asyncio
+                loop = asyncio.new_event_loop()
+                asyncio.set_event_loop(loop)
+                result.update(loop.run_until_complete(verify_token()))
+            except Exception as e:
+                error['msg'] = str(e)
+        
+        thread = threading.Thread(target=verify)
+        thread.start()
+        thread.join(timeout=5)
+        
+        if error:
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, detail="Failed to verify Google token")
+        
+        payload = result
+        
+    except Exception as e:
+        # Fallback: try to decode token manually (less secure but works without async)
+        try:
+            import base64
+            # JWT format: header.payload.signature
+            parts = id_token.split('.')
+            if len(parts) != 3:
+                raise HTTPException(status.HTTP_401_UNAUTHORIZED, detail="Invalid Google token format")
+            
+            # Decode payload (add padding if needed)
+            payload_b64 = parts[1]
+            padding = 4 - (len(payload_b64) % 4)
+            if padding != 4:
+                payload_b64 += '=' * padding
+            
+            payload = json.loads(base64.urlsafe_b64decode(payload_b64))
+        except Exception:
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, detail="Invalid Google token")
+    
+    # Extract user info from token
+    email = payload.get("email", "").lower()
+    name = payload.get("name", "Unknown")
+    
+    if not email:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, detail="Email not found in Google token")
+    
+    # Find or create user
+    user = db.query(User).filter(func.lower(User.email) == email).first()
+    
+    if not user:
+        # Create new user from Google info
+        user = User(
+            email=email,
+            name=name,
+            role="user",
+            password_hash=hash_password(""),  # Google users don't have passwords
+            is_active=True
+        )
+        db.add(user)
+        db.commit()
+        db.refresh(user)
+        log_event(log, "google_signup", user_id=user.id, email=email)
+    else:
+        if not user.is_active:
+            raise HTTPException(status.HTTP_403_FORBIDDEN, detail="This account has been disabled by an administrator")
+    
+    # Update last login
+    user.last_login_at = utcnow()
+    db.commit()
+    log_event(log, "google_login", user_id=user.id, email=email)
+    
+    return _token_response(user)

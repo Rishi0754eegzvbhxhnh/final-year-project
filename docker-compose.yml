@@ -1,0 +1,89 @@
+services:
+  signalscout:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: signalscout-app
+    restart: unless-stopped
+    ports:
+      - "8202:8202"
+    environment:
+      # Server
+      - BACKEND_HOST=0.0.0.0
+      - BACKEND_PORT=8202
+      - PUBLIC_API_URL=${PUBLIC_API_URL:-http://localhost:8202}
+      - DASHBOARD_URL=${DASHBOARD_URL:-http://localhost:8202}
+      - CORS_ORIGINS=${CORS_ORIGINS:-}
+      
+      # Security (REQUIRED - set in .env)
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_EXPIRE_HOURS=${JWT_EXPIRE_HOURS:-12}
+      
+      # Database
+      - DATABASE_URL=sqlite:///data/app.db
+      
+      # Initial data
+      - SEED_DEMO_USERS=${SEED_DEMO_USERS:-true}
+      - SEED_SAMPLE_DATA=${SEED_SAMPLE_DATA:-true}
+      
+      # Zone detection
+      - H3_RESOLUTION=${H3_RESOLUTION:-9}
+      - DETECT_MIN_READINGS=${DETECT_MIN_READINGS:-8}
+      - DETECT_WINDOW_MIN=${DETECT_WINDOW_MIN:-30}
+      - DETECT_BAD_SHARE=${DETECT_BAD_SHARE:-0.7}
+      - DETECT_PERSIST_MIN=${DETECT_PERSIST_MIN:-15}
+      - VERIFY_MIN_READINGS=${VERIFY_MIN_READINGS:-5}
+      - VERIFY_STRONG_SHARE=${VERIFY_STRONG_SHARE:-0.7}
+      - VERIFY_REOPEN_SHARE=${VERIFY_REOPEN_SHARE:-0.5}
+      - VERIFY_TIMEOUT_DAYS=${VERIFY_TIMEOUT_DAYS:-7}
+      
+      # ESP32 simulator
+      - ESP32_SIMULATOR=${ESP32_SIMULATOR:-true}
+      - ESP32_SIMULATOR_NODES=${ESP32_SIMULATOR_NODES:-3}
+      - ESP32_SIMULATOR_INTERVAL_S=${ESP32_SIMULATOR_INTERVAL_S:-15}
+      
+      # Phone probe
+      - TUNNEL_ENABLED=${TUNNEL_ENABLED:-false}
+      - PROBE_INTERVAL_S=${PROBE_INTERVAL_S:-10}
+      - PROBE_SPEEDTEST_INTERVAL_S=${PROBE_SPEEDTEST_INTERVAL_S:-60}
+      - PROBE_SPEEDTEST_MAX_BYTES=${PROBE_SPEEDTEST_MAX_BYTES:-1000000}
+      - PROBE_WEAK_RTT_MS=${PROBE_WEAK_RTT_MS:-400}
+      - PROBE_WEAK_DL_MBPS=${PROBE_WEAK_DL_MBPS:-2}
+      
+      # Notifications (optional)
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+      - SMTP_HOST=${SMTP_HOST:-smtp.gmail.com}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - SMTP_FROM=${SMTP_FROM:-}
+      - DESK_EMAIL=${DESK_EMAIL:-}
+      
+      # External APIs (optional)
+      - OPENCELLID_API_KEY=${OPENCELLID_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-flash-latest}
+      - GEMINI_EMBED_MODEL=${GEMINI_EMBED_MODEL:-gemini-embedding-001}
+      - KAGGLE_USERNAME=${KAGGLE_USERNAME:-}
+      - KAGGLE_KEY=${KAGGLE_KEY:-}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./models:/app/models
+    networks:
+      - signalscout-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8202/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  signalscout-network:
+    driver: bridge
+
+volumes:
+  signalscout-data:
+  signalscout-logs:

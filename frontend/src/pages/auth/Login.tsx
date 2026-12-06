@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { GoogleSignIn } from "@/components/auth/GoogleSignIn";
 import { nextTarget } from "@/components/common/guards";
 import { apiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -76,6 +77,10 @@ export default function Login() {
           Sign in
         </Button>
       </form>
+
+      <div className="mt-6">
+        <GoogleSignIn />
+      </div>
 
       <div className="mt-6">
         <div className="relative text-center text-xs text-muted-foreground">

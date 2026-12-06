@@ -99,6 +99,11 @@ class Settings:
     gemini_api_key: str = field(default_factory=lambda: _str("GEMINI_API_KEY"))
     gemini_model: str = field(default_factory=lambda: _str("GEMINI_MODEL", "gemini-3.8-flash"))
 
+    # google oauth
+    google_client_id: str = field(default_factory=lambda: _str("GOOGLE_CLIENT_ID"))
+    google_client_secret: str = field(default_factory=lambda: _str("GOOGLE_CLIENT_SECRET"))
+    google_redirect_uri: str = field(default_factory=lambda: _str("GOOGLE_REDIRECT_URI", "http://localhost:5202/login"))
+
     # paths
     root: Path = ROOT
     data_dir: Path = ROOT / "data"

@@ -167,7 +167,7 @@ def main() -> int:
     say("run", f"starting API on port {api_port} ...")
     start("api", [str(PY), "-m", "uvicorn", "app.main:app", "--app-dir", "backend", "--host", host, "--port", str(api_port),
                   "--no-access-log", "--timeout-graceful-shutdown", "3"], ROOT)
-    if not wait_http(f"http://127.0.0.1:{api_port}/api/health", 90):
+    if not wait_http(f"http://127.0.0.1:{api_port}/api/health", 180):
         say("run", "the API did not start - see the [api] lines above")
         stop_all()
         return 1

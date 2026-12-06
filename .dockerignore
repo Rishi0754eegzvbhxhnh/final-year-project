@@ -1,0 +1,75 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info
+dist
+build
+venv
+env
+.venv
+.pytest_cache
+
+# Node
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/*.log
+*.log
+
+# Documentation
+docs
+notebooks
+experiments
+
+# Development files
+run.bat
+setup.bat
+*.md
+!README.md
+
+# Local environment
+.env.local
+.env.development
+
+# Test files
+tests
+*.test.js
+*.spec.js
+
+# Frontend source (we only need the built dist)
+frontend/src
+frontend/node_modules
+frontend/.vite
+
+# Misc
+tools
+firmware
+2.ABSTRACT.docx
+MASTER_PROMPT.md
+MASTER_PROMPT_FAST.md
+pyrightconfig.json
+pytest.ini
