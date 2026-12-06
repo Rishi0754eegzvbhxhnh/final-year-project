@@ -31,3 +31,6 @@ Thumbs.db
 
 # Runtime state written by the launcher (tunnel URL, stop requests)
 data/runtime/
+
+# Local Netlify folder
+.netlify
