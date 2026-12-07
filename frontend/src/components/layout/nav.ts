@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { BarChart3, BrainCircuit, Cpu, FileWarning, Headset, LayoutDashboard, Map, QrCode, Settings, Smartphone, Users } from "lucide-react";
+import { BarChart3, BrainCircuit, Cpu, FileWarning, Headset, LayoutDashboard, Map, QrCode, Settings, Smartphone, Users, Layers } from "lucide-react";
 import type { Role } from "@/lib/api";
 
 export interface NavItem {
@@ -29,6 +29,7 @@ export const NAV: NavSection[] = [
     items: [
       { to: "/app/analytics", label: "Analytics", icon: BarChart3, minRole: "user" },
       { to: "/app/models", label: "Model performance", icon: BrainCircuit, minRole: "user" },
+      { to: "/app/architecture", label: "Module Architecture", icon: Layers, minRole: "user" },
     ],
   },
   {

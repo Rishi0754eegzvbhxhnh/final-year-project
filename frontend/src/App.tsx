@@ -21,6 +21,8 @@ const Profile = lazy(() => import("@/pages/Profile"));
 const AdminUsers = lazy(() => import("@/pages/admin/Users"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const ProbeApp = lazy(() => import("@/pages/probe/ProbeApp"));
+const ModuleArchitecture = lazy(() => import("@/pages/ModuleArchitecture"));
+const ReportComplaint = lazy(() => import("@/pages/ReportComplaint"));
 
 export default function App() {
   return (
@@ -38,11 +40,13 @@ export default function App() {
           <Route path="connect" element={<Connect />} />
           <Route path="devices" element={<Devices />} />
           <Route path="complaints" element={<MyComplaints />} />
+          <Route path="complaints/new" element={<ReportComplaint />} />
           <Route path="complaints/:id" element={<ComplaintDetail />} />
           <Route path="desk" element={<RequireRole min="engineer"><OperatorDesk /></RequireRole>} />
           <Route path="settings" element={<RequireRole min="admin"><AdminSettings /></RequireRole>} />
           <Route path="profile" element={<Profile />} />
           <Route path="admin/users" element={<RequireRole min="admin"><AdminUsers /></RequireRole>} />
+          <Route path="architecture" element={<ModuleArchitecture />} />
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route path="*" element={<NotFound />} />

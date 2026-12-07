@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { FileWarning, Megaphone, Smartphone } from "lucide-react";
+import { FileWarning, Megaphone, Smartphone, Plus } from "lucide-react";
 import { ComplaintList } from "@/components/complaints/ComplaintList";
 import { ReportDialog } from "@/components/complaints/ReportDialog";
 import { EmptyState, ErrorState, PageHeader } from "@/components/common/states";
@@ -12,6 +12,7 @@ import { api, apiError } from "@/lib/api";
 import { OPEN, type ComplaintPage } from "@/lib/complaints";
 
 export default function MyComplaints() {
+  const navigate = useNavigate();
   const [tab, setTab] = useState<"open" | "closed" | "all">("open");
   const [reporting, setReporting] = useState(false);
   const status = tab === "open" ? OPEN.join(",") : tab === "closed" ? "verified,dismissed" : undefined;
@@ -30,7 +31,11 @@ export default function MyComplaints() {
       <PageHeader
         title="My complaints"
         description="Complaints raised automatically where your phone measured weak or dead service, and problems you reported. Each one carries its evidence and shows where it stands."
-        actions={<Button onClick={() => setReporting(true)}><Megaphone /> Report a problem</Button>}
+        actions={
+          <Button onClick={() => navigate("/app/complaints/new")}>
+            <Plus className="h-4 w-4" /> Report a Problem
+          </Button>
+        }
       />
       <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)}>
         <TabsList className="mb-4">
