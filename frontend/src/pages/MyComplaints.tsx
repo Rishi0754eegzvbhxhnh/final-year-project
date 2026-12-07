@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { FileWarning, Megaphone, Smartphone, Plus } from "lucide-react";
+import { FileWarning, Smartphone, Plus } from "lucide-react";
 import { ComplaintList } from "@/components/complaints/ComplaintList";
 import { ReportDialog } from "@/components/complaints/ReportDialog";
 import { EmptyState, ErrorState, PageHeader } from "@/components/common/states";
